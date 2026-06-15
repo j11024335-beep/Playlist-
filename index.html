@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WaveStream | Player Profissional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- SIDEBAR MODERNA -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">🎧</div>
+                <span class="logo-text">WaveStream</span>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-nav="dashboard">📊 Dashboard</button>
+                <button class="nav-btn" data-nav="library">📚 Biblioteca</button>
+                <button class="nav-btn" data-nav="playlists">📀 Playlists</button>
+                <button class="nav-btn" data-nav="favorites">❤️ Favoritos</button>
+            </nav>
+            <div class="admin-badge">ADMIN PANEL</div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- CABEÇALHO -->
+            <header class="content-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn-add-music" id="openModalBtn">➕ Nova Música</button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD ADMINISTRATIVO -->
+            <div id="dashboard-view" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-emoji">🎵</span><span class="stat-value" id="total-musicas">0</span><span class="stat-label">Total Músicas</span></div>
+                    <div class="stat-card"><span class="stat-emoji">📀</span><span class="stat-value" id="total-playlists">0</span><span class="stat-label">Playlists</span></div>
+                    <div class="stat-card"><span class="stat-emoji">❤️</span><span class="stat-value" id="total-favoritos">0</span><span class="stat-label">Favoritos</span></div>
+                    <div class="stat-card"><span class="stat-emoji">⏱️</span><span class="stat-value" id="ultimas-add">-</span><span class="stat-label">Últimas adições</span></div>
+                </div>
+                <div class="recent-list">
+                    <h3>📻 Últimas Músicas Adicionadas</h3>
+                    <ul id="recent-songs-list" class="recent-ul"></ul>
+                </div>
+                <div class="stats-chart-simple">
+                    <h3>📈 Estatísticas Rápidas</h3>
+                    <div class="simple-bars">
+                        <div class="bar-item"><span>🎧 Gêneros distintos:</span><strong id="stat-generos">0</strong></div>
+                        <div class="bar-item"><span>👨‍🎤 Artistas:</span><strong id="stat-artistas">0</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BIBLIOTECA (LISTA + PESQUISA) -->
+            <div id="library-view" class="view">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Pesquisar por música, artista ou álbum...">
+                    <div class="sort-buttons">
+                        <button class="sort-btn" data-sort="name">📝 Nome</button>
+                        <button class="sort-btn" data-sort="artist">🎤 Artista</button>
+                        <button class="sort-btn" data-sort="date">📅 Data</button>
+                    </div>
+                </div>
+                <div class="music-grid" id="musicGridContainer">
+                    <!-- cards dinâmicos -->
+                </div>
+            </div>
+
+            <!-- PLAYLISTS -->
+            <div id="playlists-view" class="view">
+                <div class="playlist-header">
+                    <input type="text" id="newPlaylistName" placeholder="Nome da nova playlist">
+                    <button id="createPlaylistBtn" class="btn-primary">➕ Criar Playlist</button>
+                </div>
+                <div id="playlistsContainer" class="playlists-wrapper"></div>
+            </div>
+
+            <!-- FAVORITOS -->
+            <div id="favorites-view" class="view">
+                <div class="music-grid" id="favoritesGrid"></div>
+            </div>
+        </main>
+
+        <!-- PLAYER GLOBAL FIXADO (MODERNO) -->
+        <footer class="global-player">
+            <div class="player-info">
+                <img id="playerCover" class="player-cover" src="https://placehold.co/50x50/1a1a2e/6c63ff?text=♫" alt="capa">
+                <div class="player-meta">
+                    <span id="playerSongName">Nenhuma música</span>
+                    <span id="playerArtistName">-</span>
+                </div>
+                <div class="favorite-star-player" id="playerFavoriteStar">☆</div>
+            </div>
+            <div class="player-controls">
+                <button id="prevBtn" class="ctrl-btn">⏮</button>
+                <button id="playPauseBtn" class="ctrl-btn play-big">▶</button>
+                <button id="nextBtn" class="ctrl-btn">⏭</button>
+            </div>
+            <div class="player-progress-area">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" class="progress-slider" value="0" step="0.01">
+                <span id="durationTime">0:00</span>
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL DE CADASTRO/EDIÇÃO -->
+    <div id="musicModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Cadastrar Música</h2>
+            <form id="musicForm">
+                <input type="hidden" id="editId">
+                <input type="text" id="musicName" placeholder="Nome da música" required>
+                <input type="text" id="artistName" placeholder="Artista" required>
+                <input type="text" id="albumName" placeholder="Álbum">
+                <input type="text" id="genre" placeholder="Gênero / Categoria">
+                <input type="file" id="coverFile" accept="image/*">
+                <input type="file" id="audioFile" accept="audio/mpeg" required>
+                <button type="submit" class="btn-submit">💾 Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
